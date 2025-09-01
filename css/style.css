@@ -1,0 +1,144 @@
+/*
+ * Estilos básicos para el portal Alamedas.
+ * Este CSS brinda un diseño limpio y responsivo sin necesidad de librerías externas.
+ */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+nav.navbar {
+  background-color: #333;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+nav.navbar a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+}
+
+nav.navbar a:hover {
+  background-color: #444;
+}
+
+header, footer {
+  text-align: center;
+  padding: 1rem;
+}
+
+main {
+  padding: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+main section {
+  margin-bottom: 1.5rem;
+}
+
+/* Galería: permite que las imágenes se ajusten y se distribuyan de forma flexible */
+.media-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.media-content img.responsive-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Estilos del listado de noticias */
+#news-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+#news-list li {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}
+
+footer {
+  background-color: #333;
+  color: #fff;
+  margin-top: 2rem;
+}
+
+/* Responsividad básica para pantallas pequeñas */
+@media (max-width: 600px) {
+  nav.navbar {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Estilos para formularios en la página de consulta */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.form-row label {
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.form-row input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #444;
+}
+
+.resultado {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* Estilos para la tabla de historial de pagos */
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.tabla-historial th, .tabla-historial td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.tabla-historial th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}

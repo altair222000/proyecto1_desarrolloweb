@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residencial Alamedas - Inicio</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+ 
+  
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="calendario.html">Calendario</a>
+    <a href="inquilinos.html">Consulta</a>
+  </nav>
+  <header>
+    <h1>Residencial Alamedas de Santa&nbsp;Ana</h1>
+  </header>
+  <main>
+    <section id="descripcion">
+      <h2>Descripción</h2>
+      <p>Bienvenido al residencial Alamedas de&nbsp;Santa&nbsp;Ana. Este portal web muestra información general,
+        noticias recientes, calendario de actividades y un apartado para consultar el estado de la cuota de mantenimiento
+        de los inquilinos. Diseñado con HTML5, CSS3 y SQLite, el portal es ligero y funcional.</p>
+      <h3>Integrantes del proyecto 1 del Curso de Desarrollo Web</h3>
+      <ul>
+        
+        <li>Nombre: Luis Fernando Colindres Juarez</li>
+        <li>Carné:  0900-19-11896</li>
+        
+      </ul>
+    </section>
+    <section id="ubicacion">
+      <h2>Ubicación</h2>
+      <p>Estamos ubicados en la zona 8 de Mixco, Guatemala.</p>
+      <!-- Puedes insertar un mapa embebido de Google Maps si lo deseas -->
+    </section>
+    <section id="media">
+      <h2>Galería</h2>
+      <div class="media-content">
+        <img src="images/residencial.jpg" alt="Imagen del residencial" class="responsive-img">
+        <!-- Puedes añadir más imágenes o un video aquí -->
+      </div>
+    </section>
+    <section id="noticias">
+      <h2>Últimas noticias</h2>
+      <ul id="news-list">
+        <li>Cargando noticias...</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Residencial Alamedas de Santa&nbsp;Ana</p>
+  </footer>
+<script src="js/sql-wasm.js"></script>
+<script>
+  (async () => {
+    // Inicializa sql.js usando el wasm local
+    const SQL = await initSqlJs({ locateFile: f => `js/${f}` });
+
+    // Carga el archivo de base de datos
+    const resp = await fetch("db/residencial.sqlite");
+    const buf = await resp.arrayBuffer();
+
+    // Abre la base en memoria
+    const db = new SQL.Database(new Uint8Array(buf));
+
+    // Consulta las últimas 3 noticias
+    // Ajusta nombres de columnas si tu tabla se llama distinto
+    const result = db.exec(`
+      SELECT Fecha, Noticia
+      FROM Noticias
+      ORDER BY date(fecha) DESC
+      LIMIT 3;
+    `);
+
+    const ul = document.getElementById("noticias");
+    ul.innerHTML = "";
+
+    if (result.length && result[0].values.length) {
+      result[0].values.forEach(([titulo, fecha, resumen]) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${titulo}</strong> — <em>${fecha}</em><br>${resumen}`;
+        ul.appendChild(li);
+      });
+    } else {
+      ul.innerHTML = "<li>No hay noticias registradas.</li>";
+    }
+  })();
+</script>
+
+</body>
+</html>

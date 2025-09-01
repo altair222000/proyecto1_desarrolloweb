@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residencial Alamedas - Calendario</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Cargamos sql.js desde CDN. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.7.0/sql-wasm.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="calendario.html">Calendario</a>
+    <a href="inquilinos.html">Consulta</a>
+  </nav>
+  <header>
+    <h1>Calendario de actividades</h1>
+  </header>
+  <main>
+    <section id="filtros">
+      <h2>Selecciona un mes y año</h2>
+      <label for="month">Mes:</label>
+      <select id="month" name="month">
+        <option value="1">Enero</option>
+        <option value="2">Febrero</option>
+        <option value="3">Marzo</option>
+        <option value="4">Abril</option>
+        <option value="5">Mayo</option>
+        <option value="6">Junio</option>
+        <option value="7">Julio</option>
+        <option value="8">Agosto</option>
+        <option value="9">Septiembre</option>
+        <option value="10">Octubre</option>
+        <option value="11">Noviembre</option>
+        <option value="12">Diciembre</option>
+      </select>
+      <label for="year">Año:</label>
+      <select id="year" name="year"></select>
+      <button type="button" id="btnMostrar">Mostrar</button>
+    </section>
+    <section id="eventos">
+      <h2>Eventos del mes seleccionado</h2>
+      <div id="events-container">Seleccione un mes y año y pulse <em>Mostrar</em>.</div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Residencial Alamedas de Santa&nbsp;Ana</p>
+  </footer>
+<script src="js/sql-wasm.js"></script>
+<script>
+  let db;
+
+  (async () => {
+    const SQL = await initSqlJs({ locateFile: file => `js/${file}` });
+
+    const resp = await fetch("db/residencial.sqlite");
+    const buf = await resp.arrayBuffer();
+
+    db = new SQL.Database(new Uint8Array(buf));
+
+
+    inicializarFiltros();
+    document.getElementById("btnMostrar").addEventListener("click", cargarEventos);
+  })();
+
+  function inicializarFiltros() {
+    const yearSelect = document.getElementById("year");
+    const fechaActual = new Date();
+    const yearActual = fechaActual.getFullYear();
+    for (let y = yearActual - 1; y <= yearActual + 1; y++) {
+      yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+    }
+    document.getElementById("month").value = fechaActual.getMonth() + 1;
+    yearSelect.value = yearActual;
+  }
+
+  function cargarEventos() {
+    if (!db) return;
+    const mes = document.getElementById("month").value.padStart(2, "0");
+    const anio = document.getElementById("year").value;
+    const inicio = `${anio}-${mes}-01`;
+    const fin = `${anio}-${mes}-31`;
+
+    const result = db.exec(`
+      SELECT Fecha, Titulo, Descripcion
+      FROM Calendario
+      WHERE Fecha >= '${inicio}' AND Fecha <= '${fin}'
+      ORDER BY Fecha ASC;
+    `);
+
+    const contenedor = document.getElementById("events-container");
+    contenedor.innerHTML = "";
+
+    if (result.length && result[0].values.length) {
+      result[0].values.forEach(([fecha, titulo, desc]) => {
+        contenedor.innerHTML += `
+          <details>
+            <summary>${fecha} - ${titulo}</summary>
+            <p>${desc}</p>
+          </details>`;
+      });
+    } else {
+      contenedor.textContent = "No hay eventos para el mes seleccionado.";
+    }
+  }
+</script>
+
+</body>
+</html>
